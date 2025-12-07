@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3.2: Кореляційна Heatmap</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+</head>
+<body>
+    
+    <div id="heatmapContainer" style="width: 600px; height: 500px; margin: 20px auto;"></div>
+
+    <script>
+        // 2. Дані: Кореляційна матриця (Z-матриця)
+        const zData = [
+            [1.0, -0.7, 0.3, 0.1],  // Температура
+            [-0.7, 1.0, -0.2, -0.4], // Вологість
+            [0.3, -0.2, 1.0, 0.6],  // Тиск
+            [0.1, -0.4, 0.6, 1.0]   // Швидкість вітру
+        ];
+        
+        // 3. Мітки осей X та Y
+        const labels = ['Температура', 'Вологість', 'Тиск', 'Швидкість вітру'];
+
+        // 4. Формування об'єкта даних Plotly
+        const data = [{
+            z: zData, // Z-матриця (кореляційні значення)
+            x: labels, // Мітки для осі X
+            y: labels, // Мітки для осі Y
+            type: 'heatmap', // Ключовий тип
+            
+            // Налаштування кольорової шкали
+            // RdBu - Red-Blue: Дивергентна шкала, ідеальна для кореляції
+            // (Червоний = +1, Білий = 0, Синій = -1)
+            colorscale: 'RdBu',
+            
+            // Налаштування діапазону кольорів (від -1 до 1)
+            zmin: -1,
+            zmax: 1,
+            
+            // Додаємо підписи до клітинок
+            text: zData.map(row => row.map(val => val.toFixed(1))),
+            textfont: { size: 14, color: 'black' },
+            hovertemplate: 'Кореляція: %{z}<extra></extra>' // Формат підказки
+        }];
+
+        // 5. Налаштування зовнішнього вигляду (Layout)
+        const layout = {
+            title: 'Кореляційна матриця погодних показників',
+            xaxis: { 
+                title: 'Показник',
+                automargin: true // Автоматично регулює поля для довгих міток
+            },
+            yaxis: { 
+                title: 'Показник',
+                automargin: true,
+                autorange: 'reversed' // Для кореляційної матриці краще, коли вісь Y віддзеркалена
+            }
+        };
+
+        // 6. Фінальна команда: Рендеринг
+        Plotly.newPlot('heatmapContainer', data, layout);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3.1: 3D Surface Plot (Plotly.js)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+</head>
+<body>
+    
+    <div id="surface3d" style="width:800px;height:600px; margin: 20px auto;"></div>
+
+    <script>
+        // Мета: Візуалізувати математичну функцію z = x² + y²
+        
+        // Налаштування сітки
+        const size = 50; // Кількість точок для сітки
+        const x = [];
+        const y = [];
+        const z = [];
+
+        // 2. Генерація масивів X та Y (від -5 до 5)
+        for(let i = 0; i < size; i++) {
+            x[i] = -5 + (10 * i / (size - 1));
+            y[i] = -5 + (10 * i / (size - 1));
+        }
+
+        // 3. Обчислення матриці Z (Висоти)
+        for(let i = 0; i < size; i++) {
+            z[i] = [];
+            for(let j = 0; j < size; j++) {
+                // Формула: z = x² + y²
+                z[i][j] = x[i] * x[i] + y[j] * y[j];
+            }
+        }
+        
+        // 4. Формування об'єкта даних Plotly
+        const data = [{
+            z: z, // Матриця висот
+            x: x[0], // Встановлення осі X
+            y: y[0], // Встановлення осі Y
+            type: 'surface', // Ключовий тип для 3D
+            colorscale: 'Viridis' // Кольорова шкала
+        }];
+
+        // 5. Налаштування зовнішнього вигляду (Layout)
+        const layout = {
+            title: '3D Поверхня: z = x² + y²',
+            scene: {
+                xaxis: {title: 'X'},
+                yaxis: {title: 'Y'},
+                zaxis: {title: 'Z'}
+            }
+        };
+
+        // 6. Фінальна команда: Рендеринг графіка
+        Plotly.newPlot('surface3d', data, layout);
+    </script>
+
+</body>
+</html>

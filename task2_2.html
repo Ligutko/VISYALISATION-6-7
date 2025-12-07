@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2.2: Force-directed граф</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        #d3-force {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        svg {
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Force-directed граф</h1>
+    <div class="subtitle">Мета: Створити інтерактивну мережу зв'язків між людьми</div>
+    
+    <div id="d3-force"></div>
+    <script src="JS/task2_2.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 3.3: Box Plot (Статистичний аналіз)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.0/plotly.min.js"></script>
+</head>
+<body>
+    
+    <div id="boxPlotContainer" style="width: 800px; height: 500px; margin: 20px auto;"></div>
+
+    <script>
+        // 2. Дані для візуалізації (Оцінки студентів)
+        const mathScores = [85, 90, 78, 92, 88, 76, 94, 82, 87, 91];
+        const physicsScores = [72, 85, 69, 88, 91, 74, 86, 79, 83, 77];
+        const chemistryScores = [88, 92, 85, 89, 94, 87, 91, 86, 90, 93];
+        const biologyScores = [76, 82, 79, 85, 88, 74, 86, 81, 84, 80];
+
+        // 3. Формування об'єкта даних Plotly
+        const data = [
+            {
+                y: mathScores, // Дані
+                name: 'Математика', // Мітка
+                type: 'box', // Тип
+                marker: { color: 'blue' }
+            },
+            {
+                y: physicsScores,
+                name: 'Фізика',
+                type: 'box',
+                marker: { color: 'orange' }
+            },
+            {
+                y: chemistryScores,
+                name: 'Хімія',
+                type: 'box',
+                marker: { color: 'green' }
+            },
+            {
+                y: biologyScores,
+                name: 'Біологія',
+                type: 'box',
+                marker: { color: 'red' }
+            }
+        ];
+
+        // 4. Налаштування зовнішнього вигляду (Layout)
+        const layout = {
+            title: 'Розподіл оцінок студентів за предметами',
+            yaxis: {
+                title: 'Оцінка (бали)',
+                zeroline: false // Прибираємо центральну лінію, якщо не починаємо з нуля
+            }
+        };
+
+        // 5. Фінальна команда: Рендеринг
+        Plotly.newPlot('boxPlotContainer', data, layout);
+    </script>
+
+</body>
+</html>
